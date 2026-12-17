@@ -34,6 +34,7 @@
 
     let categories = [];
     let assignments = {};
+    let alwaysCollapseCategories = false;
 
     const aaoCatalog = new Map();
     const selectedAAOs = new Set();
@@ -89,6 +90,29 @@
                 margin-top: 2px;
                 font-size: 12px;
                 color: #6b7280;
+            }
+
+            .afilia-settings-actions {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .afilia-settings-option {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                color: #374151;
+                user-select: none;
+                cursor: pointer;
+            }
+
+            .afilia-settings-option input {
+                width: 14px;
+                height: 14px;
+                cursor: pointer;
             }
 
             .afilia-add-category {
@@ -466,6 +490,10 @@
         if (!Array.isArray(uncategorizedAAOOrder)) {
             uncategorizedAAOOrder = [];
         }
+
+        alwaysCollapseCategories = !!(await api.dbGet(
+            'alwaysCollapseCategories'
+        ));
     }
 
     async function saveCategories() {
@@ -474,6 +502,13 @@
 
     async function saveAssignments() {
         await api.dbSet('assignments', assignments);
+    }
+
+    async function saveAlwaysCollapseCategories() {
+        await api.dbSet(
+            'alwaysCollapseCategories',
+            alwaysCollapseCategories
+        );
     }
 
     async function saveUncategorizedAAOOrder() {
@@ -1667,9 +1702,13 @@
 
             header.className = 'afilia-dispatch-category-header';
 
+            const collapsed = alwaysCollapseCategories
+                ? true
+                : !!category.collapsed;
+
             header.innerHTML = `
                 <span class="afilia-dispatch-category-arrow">
-                    ${category.collapsed ? '▶' : '▼'}
+                    ${collapsed ? '▶' : '▼'}
                 </span>
 
                 <span class="afilia-dispatch-category-name">
@@ -1685,7 +1724,7 @@
 
             content.className = 'afilia-dispatch-category-content';
 
-            if (category.collapsed) {
+            if (collapsed) {
                 content.style.display = 'none';
             }
 
@@ -1696,6 +1735,10 @@
             header.addEventListener('click', event => {
                 event.preventDefault();
                 event.stopPropagation();
+
+                if (alwaysCollapseCategories) {
+                    return;
+                }
 
                 category.collapsed = !category.collapsed;
 
@@ -1860,15 +1903,36 @@
                 </div>
             </div>
 
-            <button
-                type="button"
-                class="afilia-add-category"
-            >
-                + Kategorie
-            </button>
+            <div class="afilia-settings-actions">
+                <label class="afilia-settings-option">
+                    <input
+                        type="checkbox"
+                        class="afilia-settings-always-collapse"
+                        ${alwaysCollapseCategories ? 'checked' : ''}
+                    >
+                    <span>Kategorien immer eingeklappt</span>
+                </label>
+
+                <button
+                    type="button"
+                    class="afilia-add-category"
+                >
+                    + Kategorie
+                </button>
+            </div>
         `;
 
         panel.appendChild(header);
+
+        header.querySelector('.afilia-settings-always-collapse')
+            .addEventListener('change', async event => {
+                alwaysCollapseCategories = !!event.target.checked;
+
+                await saveAlwaysCollapseCategories();
+
+                renderSettingsPanel();
+                renderDispatchPanel();
+            });
 
         header.querySelector('.afilia-add-category')
             .addEventListener('click', async event => {
@@ -1924,6 +1988,10 @@
 
             categoryHeader.className = 'afilia-settings-category-header';
 
+            const collapsed = alwaysCollapseCategories
+                ? true
+                : !!category.collapsed;
+
             categoryHeader.innerHTML = `
                 <span
                     class="afilia-category-drag-handle"
@@ -1938,7 +2006,7 @@
                     type="button"
                     class="afilia-category-collapse"
                 >
-                    ${category.collapsed ? '▶' : '▼'}
+                    ${collapsed ? '▶' : '▼'}
                 </button>
 
                 <span class="afilia-category-name">
@@ -2615,7 +2683,7 @@
         name: 'AAO-Kategorien',
         description:
             'Sortiert AAOs in eigene Kategorien und ersetzt die AAO-Auswahl im Alarmierungsfenster durch eine kategorisierte Ansicht.',
-        version: '1.1.0',
+        version: '1.1.1',
         init,
         onScan,
         dispose
