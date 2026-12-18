@@ -76,7 +76,8 @@
             }
 
             html.${ROOT_CLASS} body .text-gray-600,
-            html.${ROOT_CLASS} body .text-gray-500 {
+            html.${ROOT_CLASS} body .text-gray-500,
+            html.${ROOT_CLASS} body .text-gray-400 {
                 color: #a1a1aa !important;
             }
 
@@ -177,6 +178,65 @@
             html.${ROOT_CLASS} body [class~="hover:bg-red-50"]:hover {
                 background-color: rgba(239, 68, 68, 0.14) !important;
             }
+
+            /* Fahrzeug-Store: neutral-Palette und Filter-Buttons.
+               Ohne diese Regeln bleiben text-neutral-900/500/400
+               auf den abgedunkelten Karten dunkel bzw. grau. */
+
+            html.${ROOT_CLASS} body [class~="bg-neutral-50"] {
+                background-color: #1b2028 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="bg-neutral-100"] {
+                background-color: #232933 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="border-neutral-100"],
+            html.${ROOT_CLASS} body [class~="border-neutral-200"],
+            html.${ROOT_CLASS} body [class~="border-neutral-300"] {
+                border-color: #3f4652 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="hover:border-neutral-300"]:hover {
+                border-color: #525b69 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="divide-neutral-100"] > * {
+                border-color: #3f4652 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-neutral-900"],
+            html.${ROOT_CLASS} body [class~="hover:text-neutral-900"]:hover {
+                color: #f4f4f5 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-neutral-700"] {
+                color: #e4e4e7 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-neutral-600"] {
+                color: #d4d4d8 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-neutral-500"] {
+                color: #c4c9d2 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-neutral-400"] {
+                color: #aab2bf !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="text-dark/70"] {
+                color: #d4d4d8 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="hover:bg-dark/5"]:hover {
+                background-color: #2b3340 !important;
+            }
+
+            html.${ROOT_CLASS} body [class~="hover:border-dark/20"]:hover {
+                border-color: #525b69 !important;
+            }
         `;
 
         document.head.appendChild(style);
@@ -223,7 +283,7 @@
         name: 'UI Darkmode',
         description:
             'Dunkelt die Rescue-OS-Oberfläche inklusive Leitstellenübersicht automatisch ab, solange das Applet im Store aktiv ist.',
-        version: '1.0.0',
+        version: '1.1.0',
         defaultEnabled: false,
         init,
         onScan,

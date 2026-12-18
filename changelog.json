@@ -125,6 +125,9 @@
             ]
         },
         "uiDarkmode": {
+            "1.1.0": [
+                "Fahrzeug-Store: Texte und Karten sind jetzt auch im Darkmode gut lesbar. Heading, Preise, Kategorien und Filter-Buttons wurden angepasst."
+            ],
             "1.0.0": [
                 "Erste Version: Dunkelt die Rescue-OS-Oberfläche ab. Das Redesign ist aktiv sobald es aktiviert wird im Store"
             ]
