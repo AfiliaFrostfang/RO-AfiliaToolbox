@@ -11,6 +11,10 @@
         "file": "applets/mapDarkmode.js",
         "version": "1.0.0"
     },
+    "uiDarkmode": {
+        "file": "applets/uiDarkmode.js",
+        "version": "1.2.0"
+    },
     "buildtimeAlarm": {
         "file": "applets/buildtimeAlarm.js",
         "version": "1.3.0"

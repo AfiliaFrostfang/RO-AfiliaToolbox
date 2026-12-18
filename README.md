@@ -11,7 +11,7 @@ Es erweitert das Spiel ausschließlich um nützliche Komfortfunktionen und verwe
 - Über den Puzzle-Knopf in der Schnellzugriffsleiste lässt sich der Applet Store öffnen.
 - Dort kann jede Funktion einzeln aktiviert oder deaktiviert werden – Änderungen werden sofort übernommen.
 - Der Store ist zweispaltig aufgebaut: Links liegt eine Kategorie-Leiste, rechts die passenden Applets.
-- Die Applets sind in Kategorien sortiert und in Abschnitte gruppiert: **Einsatz** (Alarmierung, AAO), **Wache** (Wachenbau) und **Oberfläche** (Karte, Notizen). Jede Kategorie zeigt die Anzahl ihrer Applets.
+- Die Applets sind in Kategorien sortiert und in Abschnitte gruppiert: **Einsatz** (Alarmierung, AAO), **Wache** (Wachenbau) und **Oberfläche** (Redesign, Karte, Notizen). Jede Kategorie zeigt die Anzahl ihrer Applets.
 - Über das Suchfeld lassen sich die Funktionen nach Name und Beschreibung filtern. Zusätzlich stehen die Filter „Alle", „Aktiv" und „Inaktiv" sowie ein Zähler der aktiven Funktionen bereit.
 - Suche und Filter ändern nur die Anzeige, **nie** den Zustand eines Applets.
 - Die Aktivierung wird lokal gespeichert und beim nächsten Laden übernommen.
@@ -93,6 +93,8 @@ Das Skript besteht aus einem Kern und mehreren Applets (vergleichbar mit [LSSM](
 | `applets/manifest.json` | Manifest: Liste aller Applets inkl. Datei und Version. Wird zum Start vom Kern geladen. |
 | `applets/aaoCategories.js` | Applet „AAO-Kategorien": AAO-Verwaltung in den Einstellungen und kategorisierte Alarmierung. |
 | `applets/notepad.js` | Applet „Notizblock": Notizblock in der rechten Schnellzugriffsleiste. |
+| `applets/mapDarkmode.js` | Applet „Map Darkmode": Blendet die Karte auf Wunsch ab. |
+| `applets/uiDarkmode.js` | Applet „UI Darkmode": Dunkelt die Rescue-OS-Oberfläche ab, solange es im Store aktiv ist (standardmäßig aus). |
 | `applets/fmsAlert.js` | Applet „FMS-5-Alarm": Roter Statusbalken und optionaler Alarmton bei einem Sprechwunsch. |
 | `applets/buildtimeAlarm.js` | Applet „Bauzeit-Alarm": Alarm für die Restzeit einer Wachenerweiterung, eines Wachenausbaus (Level-Up) oder des Leitstellen-Ausbaus mit Übersichtsfenster sowie Einsatzradius-Hinweis nach einem Leitstellen-Ausbau. Liest nur das Spielbild. |
 | `applets/dispatchVehicleSort.js` | Applet „Einsatzliste nach Name sortieren": Sortiert die Fahrzeugliste im Alarmierungsfenster innerhalb jeder Wache alphabetisch nach Namen. |

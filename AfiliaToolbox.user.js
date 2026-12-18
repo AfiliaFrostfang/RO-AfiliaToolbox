@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Afilia Toolbox
 // @namespace    https://afiliafrostfang.de/
-// @version      1.14.3
+// @version      1.15.0
 // @description  Afilia Toolbox for Rescue Operator with an Applet Store.
 // @author       AfiliaFrostfang
 // @discord      afiliafrostfang
@@ -23,7 +23,7 @@
     const DB_VERSION = 1;
     const STORE_NAME = 'settings';
     const SCRIPT_NAME = 'Afilia Toolbox';
-    const SCRIPT_VERSION = '1.14.3';
+    const SCRIPT_VERSION = '1.15.0';
     const UPDATE_MANIFEST_URL =
         'https://afiliafrostfang.github.io/RO-AfiliaToolbox/version.json';
     const APPLET_MANIFEST_URL =
@@ -1244,6 +1244,12 @@
             section: 'Wache'
         },
         {
+            key: 'redesign',
+            title: 'Redesign',
+            subtitle: 'Farben und Aussehen der Oberfläche',
+            section: 'Oberfläche'
+        },
+        {
             key: 'karte',
             title: 'Karte',
             subtitle: 'Darstellung der Karte',
@@ -1273,6 +1279,7 @@
         dispatchVehicleSort: 'alarmierung',
         aaoCategories: 'aao',
         mapDarkmode: 'karte',
+        uiDarkmode: 'redesign',
         notepad: 'notizen'
     };
 
@@ -1295,6 +1302,7 @@
         notepad: 'fa-note-sticky',
         fmsAlert: 'fa-bell',
         mapDarkmode: 'fa-moon',
+        uiDarkmode: 'fa-circle-half-stroke',
         buildtimeAlarm: 'fa-hammer',
         dispatchVehicleSort: 'fa-list-ol',
         alarmHotkey: 'fa-keyboard'
