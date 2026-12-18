@@ -54,13 +54,6 @@ Es erweitert das Spiel ausschließlich um nützliche Komfortfunktionen und verwe
 - Sortiert Fahrzeuge im Fenster „Fahrzeuge alarmieren“ innerhalb jeder Wache alphabetisch nach Namen.
 - Wirkt auch im **Entfernungsmodus**, in dem das Spiel die Fahrzeuge sonst nach Entfernung sortiert. Die Wachen-Gruppierung des Spiels bleibt dabei erhalten.
 
-### Schnellalarm
-- Alarmiert die ausgewählten Fahrzeuge per Tastendruck, ohne den **Alarmieren**-Knopf im Fenster „Fahrzeuge alarmieren“ anzuklicken.
-- Standard ist **STRG**: gedrückt halten und wieder loslassen – solange dabei keine andere Taste gedrückt wird (STRG+C, STRG+V usw. lösen also nichts aus).
-- Die Taste ist **frei wählbar**: Über das Tastatur-Icon in der Toolbox lässt sich eine eigene Taste oder Kombination (z. B. STRG + K) aufnehmen.
-- Die Auswahl wird lokal gespeichert und bleibt nach einem Neuladen erhalten.
-- Einfache Tasten ohne Modifikatoren feuern nicht, während in einem Eingabefeld getippt wird.
-
 ### Updates
 - Prüft beim Start die `version.json` auf GitHub Pages und weist auf Updates hin.
 - Zeigt nach einem Update ein Popup mit den Neuerungen der Toolbox und der Applets.
