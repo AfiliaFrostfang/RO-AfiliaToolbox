@@ -125,17 +125,8 @@
             ]
         },
         "uiDarkmode": {
-            "1.2.0": [
-                "Kein separater Button mehr: Der Darkmode ist jetzt direkt an den Store-Schalter gebunden und startet sofort beim Aktivieren.",
-                "Standardmäßig ausgeschaltet. Beim Deaktivieren im Store wird die Oberfläche wieder aufgehellt."
-            ],
-            "1.1.0": [
-                "Die Leitstellenübersicht wird jetzt gezielt abgedunkelt: Tabs, Einsatz-Karten, Status-Badges, Sortier-Buttons und Schließen-Button folgen dem Darkmode.",
-                "Nutzt zusätzlich die vom Spiel mitgelieferten dark:-Varianten."
-            ],
             "1.0.0": [
-                "Erste Version: Dunkelt die Rescue-OS-Oberfläche ab. Das Icon in der Toolbox schaltet zwischen dunkler und heller Oberfläche um.",
-                "Die Einstellung wird lokal gespeichert und bleibt deshalb auch nach einem Neuladen des Spiels erhalten."
+                "Erste Version: Dunkelt die Rescue-OS-Oberfläche ab. Das Redesign ist aktiv sobald es aktiviert wird im Store"
             ]
         },
         "mapDarkmode": {

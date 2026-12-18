@@ -223,7 +223,7 @@
         name: 'UI Darkmode',
         description:
             'Dunkelt die Rescue-OS-Oberfläche inklusive Leitstellenübersicht automatisch ab, solange das Applet im Store aktiv ist.',
-        version: '1.2.0',
+        version: '1.0.0',
         defaultEnabled: false,
         init,
         onScan,
